@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>发布平台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      <span class="mark" aria-hidden="true">发</span>
+      <div>发布平台<span class="caption">RELEASE PLATFORM</span></div>
+    </div>
+
+    <div class="env-switcher">
+      <div class="env-switcher-head">
+        <span>当前环境</span>
+        <button id="manage-envs-btn" class="link-btn" type="button">管理</button>
+      </div>
+      <div class="env-dropdown" id="env-dropdown">
+        <button
+          type="button"
+          id="env-trigger"
+          class="env-trigger"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+        >
+          <span class="env-trigger-main">
+            <span class="env-dot" aria-hidden="true"></span>
+            <span id="env-trigger-label" class="env-trigger-label">全部环境</span>
+          </span>
+          <span class="env-trigger-right">
+            <svg class="env-chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+              <path d="M2.5 4.25L6 7.75L9.5 4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+        <div id="env-menu" class="env-menu" role="listbox" hidden></div>
+      </div>
+    </div>
+
+    <nav aria-label="发布平台导航">
+      <button data-page="overview" aria-current="page">发布</button>
+      <button data-page="history">发布记录</button>
+      <button data-page="branches">分支管理</button>
+      <button data-page="ssh">SSH 免密</button>
+    </nav>
+    <footer id="workspace-footer">本地发布工作区</footer>
+  </aside>
+
+  <main>
+    <header>
+      <div class="breadcrumb">
+        <span id="env-crumb" class="tag">全部环境</span>
+        <span>/</span>
+        <strong id="location">发布</strong>
+      </div>
+      <div class="header-actions">
+        <button id="refresh-btn" type="button">刷新状态</button>
+      </div>
+    </header>
+
+    <div id="live-banner" class="notice live-banner" hidden></div>
+    <p id="message" class="notice" role="status"></p>
+    <section id="view"></section>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="card-head">
+      <h2 id="dialog-title"></h2>
+      <button class="close" id="close" type="button">关闭</button>
+    </div>
+    <div id="dialog-body" class="dialog-body"></div>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# `scp` wrapper used during releases: runs the real scp unchanged and reports upload progress,
+# which scp itself only prints on a terminal. Any problem here falls back to the plain scp.
+self_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
+real=""
+while IFS= read -r candidate; do
+  if [[ "$(cd -- "$(dirname -- "$candidate")" && pwd)" != "$self_dir" ]]; then
+    real="$candidate"
+    break
+  fi
+done < <(type -ap scp)
+[[ -n "$real" ]] || { echo "scp: command not found" >&2; exit 127; }
+
+# Local files being uploaded: total size, and their names for the report.
+total=0
+names=""
+for arg in "$@"; do
+  if [[ "$arg" != -* && -f "$arg" ]]; then
+    size="$(wc -c < "$arg" 2>/dev/null | tr -d ' ')" || size=""
+    [[ "$size" =~ ^[0-9]+$ ]] || continue
+    total=$((total + size))
+    names="${names:+$names, }$(basename -- "$arg")"
+  fi
+done
+
+command -v node >/dev/null 2>&1 || exec "$real" "$@"
+[[ "$total" -gt 0 ]] || exec "$real" "$@"
+
+reporter="$self_dir/scp-progress.mjs"
+if command -v cygpath >/dev/null 2>&1; then
+  # Git Bash: hand node Windows paths, and keep MSYS from rewriting "host:/remote/path" arguments.
+  reporter="$(cygpath -w "$reporter")"
+  real="$(cygpath -w "$real")"
+  export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'
+fi
+SCP_PROGRESS_TOTAL="$total" SCP_PROGRESS_NAMES="$names" exec node "$reporter" "$real" "$@"

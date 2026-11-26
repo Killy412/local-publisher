@@ -1,0 +1,28 @@
+{
+  "workspaceName": "本地发布工作区",
+  "environments": [
+    { "id": "test", "label": "测试 · test", "platform": "Linux", "description": "测试环境" },
+    { "id": "prod", "label": "生产 · web1 / web2", "platform": "Linux", "description": "生产双节点" }
+  ],
+  "targets": [
+    {
+      "id": "my-app-test",
+      "app": "my-app",
+      "name": "my-app (测试 · test)",
+      "category": "后端",
+      "env": "test",
+      "projectDir": "~/project/my-app",
+      "scriptPath": "~/project/my-app/scripts/deploy-test.sh",
+      "strictBranch": false,
+      "hosts": [
+        { "id": "test1", "label": "test1", "sshTarget": "root@test1", "remoteDir": "/data/my-app", "defaultSelected": true }
+      ],
+      "hostArgMode": "none",
+      "options": [
+        { "id": "skipBuild", "flag": "--skip-build", "label": "跳过构建 (--skip-build)", "description": "直接发布已有产物", "default": false }
+      ],
+      "notes": "示例目标，可在页面里编辑或删除。",
+      "artifact": { "type": "JAR", "path": "~/project/my-app/build/libs/my-app.jar" }
+    }
+  ]
+}

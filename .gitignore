@@ -1,0 +1,10 @@
+data/
+dist/
+.DS_Store
+node_modules/
+*.log
+config/targets.json
+config/*.tmp
+.pi/
+.playwright-mcp/
+!scripts/

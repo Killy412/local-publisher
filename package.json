@@ -1,0 +1,19 @@
+{
+  "name": "local-publisher",
+  "version": "1.0.0",
+  "description": "发布平台 — 将本地重复的构建与发布脚本转化为可视化发布平台",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "node --watch src/server.mjs",
+    "service:install": "bash scripts/install-service.sh",
+    "service:uninstall": "bash scripts/uninstall-service.sh",
+    "deploy:comp-test": "bash scripts/deploy-comp-test.sh",
+    "build:pake": "bash scripts/build-pake.sh",
+    "build:pake:app": "bash scripts/build-pake.sh --app",
+    "build:pake:install": "bash scripts/build-pake.sh --install"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
